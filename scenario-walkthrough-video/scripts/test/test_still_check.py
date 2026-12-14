@@ -1,4 +1,4 @@
-"""Run with: python3 -I scripts/test/test_still_check.py"""
+"""python3 -I scripts/test/test_still_check.py"""
 import os
 import sys
 import unittest

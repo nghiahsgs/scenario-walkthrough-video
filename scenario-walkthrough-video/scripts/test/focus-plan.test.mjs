@@ -1,4 +1,4 @@
-// node --test scripts/test/*.test.mjs
+// node --test scripts/test/
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildFocus, outSeconds, zoomAt, toPicture, fitScale } from '../focus-plan.mjs';

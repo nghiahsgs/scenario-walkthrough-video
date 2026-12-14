@@ -1,12 +1,12 @@
-// Overlay and action logger for Playwright recordings.
+// Demo-video overlay for Playwright recordings (demo-video skill).
 // installOverlay(page) once per page: a visible cursor dot that follows the mouse, a click ring
 // (two expanding rings) on every click, and a caption bar. Uses addInitScript, so it survives every
 // navigation without re-injecting. Pattern from digitalsamba/claude-code-video-toolkit (MIT).
 //
 //   import { installOverlay, caption, moveAndClick } from '<skill dir>/overlay.mjs';
 //   await installOverlay(page);
-//   await caption(page, 'S1.1 User saves the form');
-//   await moveAndClick(page, page.getByRole('button', { name: 'Save' }));
+//   await caption(page, 'S1.1 Therapist opens the signed plan');
+//   await moveAndClick(page, page.getByRole('button', { name: 'Reschedule' }));
 
 import fs from 'node:fs';
 
@@ -63,7 +63,7 @@ const INIT = () => {
 
 // ---- action log: what the focus renderer needs to slow down and zoom on each action ----
 // installOverlay(page) starts the clock; call it right after the page is created (the recording starts there too:
-// keep this call next to page creation so the recording and action clocks align). Entries are in recording seconds.
+// measured once: video clock and test clock agree). Entries are in RECORDING seconds, boxes in viewport pixels.
 //   {kind:'click'|'type'|'result', t, tEnd?, box:{x,y,w,h}, vw, vh, label?}
 const LOGS = new WeakMap();
 const logOf = (page) => {

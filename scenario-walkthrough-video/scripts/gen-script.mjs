@@ -8,7 +8,7 @@
 // What stays editorial (and lives in plan.json): which scenarios, which recording, which meta path is the event.
 //
 //   node gen-script.mjs --plan plan.json --out script.json [--before on|off] [--focus on|off]
-//   --focus on|off (default ON; off = ordinary segments): per scene, plays ~2 s around each recorded action at 0.5x with a 1.6x zoom centred on
+//   --focus on|off: per scene, plays ~2 s around each recorded action at 0.5x with a 1.6x zoom centred on
 //   the element, holds each result 1.5 s at 1x, waits at 16x, waits over 3 s cut to a "⏩ loading N s" label. Reads the
 //   action log the recorder saved into the meta (`actions`, overlay.mjs saveActions); a scene without it keeps the old
 //   segments. Plan keys (all optional): `actionsPath` (default "actions"), per scene `window` [from, to] source seconds
@@ -17,10 +17,10 @@
 // plan.json (every path relative to plan.json; a `spec` is a number of source seconds, or {"path":"intervals.therapist.0.a",
 // "plus":-30} = the value at that dotted path of the scene's meta file, plus an optional offset, or {"fromEvent":-30}):
 // {
-//   "ticket": "FEATURE-123", "title": "Save notification", "ticketFile": "../specs/FEATURE-123.md",
+//   "ticket": "DEMO-1", "title": "Hold music in the waiting room", "ticketFile": "./ticket.md",
 //   "verdict": ["now-verdict.json"],            // [{s, name, ok, detail}] rows from the verify run (several files are merged)
 //   "beforeVerdict": ["before-verdict.json"],   // the red run's rows (needed only for BEFORE parts)
-//   "where": "scenarios pass on staging", "fps": 30, "cards": {"intro":120,"list":105,"outro":210},
+//   "where": "scenarios pass on the test environment", "fps": 30, "cards": {"intro":120,"list":105,"outro":210},
 //   "source": "now-run1-therapist.webm", "meta": "now-run1-meta.json", "crop": [960,372,0,0],
 //   "signal": {"on":"MUSIC ON","off":"SILENT"},                // omit for a feature with no on/off state
 //   "music": {"file":"music.mp3","volume":0.7},                // omit for a silent video
@@ -45,7 +45,7 @@ const arg = (k, d) => { const i = args.indexOf(k); return i > -1 ? args[i + 1] :
 const planPath = path.resolve(arg('--plan', 'plan.json'));
 const outPath = path.resolve(arg('--out', 'script.json'));
 const showBefore = arg('--before', 'off') === 'on';
-const focusOn = arg('--focus', 'on') !== 'off'; // Slow and zoom on actions, hold results, and skip loading (needs `actions` in the meta).
+const focusOn = arg('--focus', 'on') !== 'off';// slow + zoom on each action, hold on results, skip loading (needs `actions` in the meta)
 const dir = path.dirname(planPath);
 const rel = (p) => path.resolve(dir, p);
 const out = (p) => path.relative(path.dirname(outPath), rel(p)); // paths inside script.json are relative to script.json
@@ -150,11 +150,11 @@ const scenes = plan.scenes.map((sc) => {
   return d;
 });
 
-const script = { fps: plan.fps || 30, ticket: plan.ticket, title: plan.title, result: { pass, total, where: plan.where || 'scenarios pass on staging' },
+const script = { fps: plan.fps || 30, ticket: plan.ticket, title: plan.title, result: { pass, total, where: plan.where || 'scenarios pass on the test environment' },
   cards: plan.cards || { intro: 120, list: 105, outro: 210 }, showBefore };
 if (plan.music) script.music = { file: out(plan.music.file), volume: plan.music.volume ?? 0.7, intervals: [] };
 script.footnote = plan.footnote;
-if (plan.recNow) script.recNow = plan.recNow; // optional header text over the panel (default "real recording · staging")
+if (plan.recNow) script.recNow = plan.recNow; // optional header text over the panel (default "real recording · test environment")
 if (plan.recBefore) script.recBefore = plan.recBefore;
 if (plan.listLabel) script.listLabel = plan.listLabel; // list-card heading (default "N OF THEM, ON THE REAL SCREEN")
 script.scenes = scenes;

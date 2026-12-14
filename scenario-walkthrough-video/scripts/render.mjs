@@ -23,7 +23,7 @@ const stills = arg('--stills', '');
 const out = path.join(work, 'out'); fs.mkdirSync(path.join(out, 'png'), { recursive: true });
 
 // any Chromium works. Order: CHROME_PATH, a cached Playwright headless shell, then Google Chrome in /Applications.
-// On macOS, Google Chrome in /Applications is also detected automatically.
+// Example (macOS): CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome".
 const cache = path.join(os.homedir(), 'Library/Caches/ms-playwright');
 const MAC_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const shell = process.env.CHROME_PATH || (fs.existsSync(cache) ? fs.readdirSync(cache) : []).filter((d) => d.startsWith('chromium_headless_shell-')).sort().reverse()

@@ -1,4 +1,4 @@
-// focus-plan.mjs - timing, segment, and zoom math for focus mode. Pure functions with no I/O, tested by
+// focus-plan.mjs - the timing / segment / zoom math of the "focus" mode. Pure functions, no I/O: tested by
 // scripts/test/focus-plan.test.mjs (node --test).
 //
 // Input: the actions the recorder logged (overlay.mjs: moveAndClick, typeInto, markResult) in RECORDING seconds,

@@ -51,7 +51,7 @@ function intro(f) {
 }
 function list(f, done) {
   let h = `<div class="card">` + rise(f, 0, done ? 'WHAT YOU JUST SAW' : (S.listLabel ? esc(S.listLabel) : `${S.scenes.length} OF THEM, ON THE REAL SCREEN`), 'font-family:var(--mono);font-size:30px;color:var(--amber);letter-spacing:.12em') + `<div style="margin-top:34px">`;
-  const tight = done && S.scenes.length > 6; // 7+ scenes: shrink the closing card so every row and the footnote stay visible.
+  const tight = done && S.scenes.length > 6; // 7+ scenes: the closing card shrinks so every row and the footnote stay on screen
   S.scenes.forEach((d, i) => {
     const right = done ? `<div style="margin-left:auto;text-align:right;max-width:${tight ? 760 : 900}px"><div style="font-family:var(--mono);font-size:${tight ? 24 : 30}px;font-weight:700;color:${d.status === 'fail' ? 'var(--red)' : 'var(--green)'}">${d.status === 'fail' ? 'FAIL' : 'pass'}</div><div style="font-family:var(--mono);font-size:${tight ? 17 : 22}px;color:var(--dim)">${esc(d.measured)}</div></div>` : '';
     h += rise(f, 10 + i * (done ? 8 : 12), `<div class="row"${tight ? ' style="padding:9px 0"' : ''}><span class="chip">${esc(d.id)}</span><div style="font-size:${tight ? 28 : S.scenes.length > 5 ? 40 : 52}px;letter-spacing:-.01em">${esc(d.title)}</div>${right}</div>`);
@@ -75,7 +75,7 @@ function wave(on, f) {
   return `<div style="display:flex;align-items:center;gap:20px"><div class="wave">${b}</div><div style="font-family:var(--mono);font-size:26px;font-weight:700;width:150px;color:${on ? 'var(--green)' : 'var(--dim)'}">${esc(on ? S.signal.on : S.signal.off)}</div></div>`;
 }
 function head(d, f, tagText, tagColor, rec) {
-  return `<div class="head" style="opacity:${clamp(f / 12, 0, 1)}"><span class="chip">${esc(d.id)}</span><span class="tag" style="background:${tagColor}">${tagText}</span><div style="font-size:44px;letter-spacing:-.01em">${esc(d.title)}</div><div style="margin-left:auto;font-family:var(--mono);font-size:22px;color:var(--dim)">${esc(rec || 'real recording · staging')}</div></div>`;
+  return `<div class="head" style="opacity:${clamp(f / 12, 0, 1)}"><span class="chip">${esc(d.id)}</span><span class="tag" style="background:${tagColor}">${tagText}</span><div style="font-size:44px;letter-spacing:-.01em">${esc(d.title)}</div><div style="margin-left:auto;font-family:var(--mono);font-size:22px;color:var(--dim)">${esc(rec || 'real recording · test environment')}</div></div>`;
 }
 // zoom: [t0, t1, scale, originX%, originY%]; origin defaults to the top centre (50, 4)
 // focus mode: d.zoomKeys [{t, s, u, v}] in source seconds, eased between neighbours (same math as focus-plan.mjs

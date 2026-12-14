@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when a rendered walkthrough video has a still stretch longer than 2 seconds.
+"""Fail when a rendered walkthrough video has a still stretch longer than 2 s.
 
 usage: python3 -I still_check.py <video.mp4> [--script script.json] [--max 2.0] [--fps 10] [--thr 6]
 

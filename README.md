@@ -1,44 +1,42 @@
-# Scenario Walkthrough Video
+# scenario-walkthrough-video
 
-Create short, evidence-based walkthrough videos from recorded Playwright acceptance tests.
+A Claude Code skill that turns a passing Playwright run (plus its red run on the old build) into a short captioned
+1920x1080 walkthrough video: result card, scenario list, then for each scenario an optional BEFORE clip (red, with the
+measured failure) followed by NOW (the real recording, green). Every number on screen comes from your run's measurement
+and verdict JSON files, never from typing.
 
-The renderer combines real browser footage with deterministic cards, captions, scenario results, measured timings, optional BEFORE footage, and action-focused zooms. It uses FFmpeg and Playwright instead of a paid video-rendering framework.
-
-## What it produces
-
-- A 1920x1080 MP4
-- A result-first narrative
-- One scene per Gherkin scenario
-- Optional BEFORE and NOW comparison
-- Captions and measurements derived from test artifacts
-- A final scenario summary
+Features: focus mode (slow and zoom on each click, hold each result, fast-forward loading), a still-frame check,
+on/off signal and timer overlays, optional audio, two cuts (short team cut, full PR cut).
 
 ## Requirements
 
-- Node.js
+- Node.js 18+ and `playwright-core` (installed in your work directory)
+- Playwright recordings (`recordVideo`) of your own e2e run, plus Chrome/Chromium
+- ffmpeg and ffprobe on the PATH
 - Python 3
-- FFmpeg
-- `playwright-core` or `playwright`
-- Chromium or Google Chrome
 
-## Quick start
+## Install
 
-1. Record the existing passing Playwright test and save its measurements and verdict JSON.
-2. Create a `plan.json` using the schema documented in `scripts/gen-script.mjs`.
-3. Generate `script.json`.
-4. Prepare clips and frames.
-5. Render sample stills, review them, then render the MP4.
-6. Run the still-frame check and compare the video with the acceptance scenarios.
+Copy the `scenario-walkthrough-video/` folder into `~/.claude/skills/` (all projects) or `<project>/.claude/skills/`
+(one project). Claude Code then offers it as the `scenario-walkthrough-video` skill. `SKILL.md` has the full method.
+
+## Quick start (with the fabricated example)
+
+The example in `scenario-walkthrough-video/example/` is a fake feature (`DEMO-1`). It has no recordings: put your own
+at `example/recordings/now.webm` and `example/recordings/before.webm`, or adapt `plan.json`.
 
 ```bash
-node scripts/gen-script.mjs --plan plan.json --out work/script.json --before on
-python3 -I scripts/prepare.py --script work/script.json --work work
-node scripts/render.mjs --script work/script.json --work work --stills 60,200,400
-node scripts/render.mjs --script work/script.json --work work
-python3 -I scripts/still_check.py work/out/FEATURE-scenario-video.mp4 --script work/script.json
+cd scenario-walkthrough-video
+mkdir -p /tmp/work
+node scripts/gen-script.mjs --plan example/plan.json --out /tmp/work/script.json --before on
+python3 -I scripts/prepare.py --script /tmp/work/script.json --work /tmp/work
+cd /tmp/work && npm i playwright-core && cd -
+node scripts/render.mjs --script /tmp/work/script.json --work /tmp/work
+python3 -I scripts/still_check.py /tmp/work/out/DEMO-1-scenario-video.mp4 --script /tmp/work/script.json
 ```
 
-See [`SKILL.md`](SKILL.md) for the complete workflow, input contract, safety rules, focus-mode instrumentation, and verification checklist.
+To record your own run, copy `overlay.mjs` next to your tests and call `installOverlay(page)`, `moveAndClick`,
+`markResult` and `saveActions(page, metaFile)`.
 
 ## Tests
 
@@ -47,10 +45,8 @@ node --test scripts/test/*.test.mjs
 python3 -I scripts/test/test_still_check.py
 ```
 
-## Privacy
-
-Use synthetic test data only. Do not commit source recordings, extracted frames, rendered videos, credentials, private URLs, or production personal data.
+(from inside `scenario-walkthrough-video/`)
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+MIT, see `LICENSE`.
