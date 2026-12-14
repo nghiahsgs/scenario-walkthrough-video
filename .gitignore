@@ -1,0 +1,10 @@
+node_modules
+work/
+out/
+clips/
+frames/
+*.mp4
+*.webm
+*.mov
+*.log
+.DS_Store
